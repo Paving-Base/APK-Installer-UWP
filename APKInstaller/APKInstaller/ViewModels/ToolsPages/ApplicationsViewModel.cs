@@ -10,9 +10,7 @@ using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using Windows.UI.Core;
 using Windows.UI.Xaml;
@@ -21,43 +19,14 @@ using Windows.UI.Xaml.Data;
 
 namespace APKInstaller.ViewModels.ToolsPages
 {
-    public sealed partial class ApplicationsViewModel(CoreDispatcher dispatcher) : INotifyPropertyChanged
+    public sealed partial class ApplicationsViewModel(CoreDispatcher dispatcher) : ViewModelBase(dispatcher)
     {
         public TitleBar TitleBar;
         public ComboBox DeviceComboBox;
         public List<DeviceData> devices;
 
-        public CoreDispatcher Dispatcher { get; } = dispatcher;
-        public ObservableCollection<string> DeviceList
-        {
-            get;
-            set => SetProperty(ref field, value);
-        } = [];
-        public ObservableCollection<APKInfo> Applications
-        {
-            get;
-            set => SetProperty(ref field, value);
-        } = [];
-
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        private async void RaisePropertyChangedEvent([CallerMemberName] string name = null)
-        {
-            if (name != null)
-            {
-                await Dispatcher.ResumeForegroundAsync();
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-            }
-        }
-
-        private void SetProperty<TProperty>(ref TProperty property, TProperty value, [CallerMemberName] string name = null)
-        {
-            if (!property?.Equals(value) ?? (value != null))
-            {
-                property = value;
-                RaisePropertyChangedEvent(name);
-            }
-        }
+        public ObservableCollection<string> DeviceList { get; set => SetProperty(ref field, value); } = [];
+        public ObservableCollection<APKInfo> Applications { get; set => SetProperty(ref field, value); } = [];
 
         public async Task GetDevicesAsync()
         {

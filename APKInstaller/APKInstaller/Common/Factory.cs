@@ -54,21 +54,15 @@ namespace APKInstaller.Common
 
         void IClassFactory.LockServer(BOOL fLock) { }
 
-        public void RevokeClassObject() => PInvoke.CoRevokeClassObject(co_cookie).ThrowOnFailure();
+        public void RevokeClassObject() => _ = PInvoke.CoRevokeClassObject(co_cookie).ThrowOnFailure();
 
-        public void RegisterClassObject()
-        {
-            int hresult = PInvoke.CoRegisterClassObject(
+        public void RegisterClassObject() =>
+            _ = PInvoke.CoRegisterClassObject(
                 Factory.CLSID_IServerManager,
                 this,
                 CLSCTX.CLSCTX_LOCAL_SERVER,
                 REGCLS.REGCLS_MULTIPLEUSE,
-                out co_cookie);
-            if (hresult < 0)
-            {
-                Marshal.ThrowExceptionForHR(hresult);
-            }
-        }
+                out co_cookie).ThrowOnFailure();
 
         private delegate nint DllGetActivationFactory([In] nint activatableClassId, [Out] out nint factory);
     }

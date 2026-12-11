@@ -22,7 +22,6 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Net;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Web;
@@ -33,17 +32,14 @@ using Windows.Storage;
 using Windows.Storage.Pickers;
 using Windows.Storage.Streams;
 using Windows.System;
-using Windows.UI.Core;
 using Windows.UI.ViewManagement;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
-using WinRT;
 using DownloadProgressChangedEventArgs = Downloader.DownloadProgressChangedEventArgs;
 
 namespace APKInstaller.ViewModels
 {
-    [GeneratedBindableCustomProperty([nameof(ApkInfo)], [])]
-    public sealed partial class InstallViewModel : INotifyPropertyChanged
+    public sealed partial class InstallViewModel : ViewModelBase
     {
         private DeviceData _device;
         private readonly InstallPage _page;
@@ -60,20 +56,18 @@ namespace APKInstaller.ViewModels
         public static string VersionFormat => _loader.GetString("VersionFormat");
         public static string PackageNameFormat => _loader.GetString("PackageNameFormat");
 
+        public static string InfoMessage => _loader.GetString("WaitingDevice");
+        public static string SecondaryActionButtonText => _loader.GetString("Launch");
+        public static string FileSelectButtonText => _loader.GetString("Select");
+        public static string DownloadButtonText => _loader.GetString("Download");
+        public static string DeviceSelectButtonText => _loader.GetString("Devices");
+
         private static bool IsOnlyWSA => SettingsHelper.Get<bool>(SettingsHelper.IsOnlyWSA);
         private static bool IsCloseAPP => SettingsHelper.Get<bool>(SettingsHelper.IsCloseAPP);
         private static bool IsUploadAPK => SettingsHelper.Get<bool>(SettingsHelper.IsUploadAPK);
         private static bool ShowDialogs => SettingsHelper.Get<bool>(SettingsHelper.ShowDialogs);
         private static bool AutoGetNetAPK => SettingsHelper.Get<bool>(SettingsHelper.AutoGetNetAPK);
         private static bool ScanPairedDevice => SettingsHelper.Get<bool>(SettingsHelper.ScanPairedDevice);
-
-        public CoreDispatcher Dispatcher => _page.Dispatcher;
-
-        public ApkInfo ApkInfo
-        {
-            get;
-            set => SetProperty(ref field, value);
-        } = null;
 
         public static string ADBPath
         {
@@ -86,215 +80,40 @@ namespace APKInstaller.ViewModels
             get => SettingsHelper.Get<bool>(SettingsHelper.IsOpenApp);
             set => SettingsHelper.Set(SettingsHelper.IsOpenApp, value);
         }
-        public bool IsInstalling
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public bool IsInitialized
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public string AppName
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public string TextOutput
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public string InfoMessage
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public string ProgressText
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public bool ActionButtonEnable
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public bool SecondaryActionButtonEnable
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public bool FileSelectButtonEnable
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public bool DownloadButtonEnable
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public bool DeviceSelectButtonEnable
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public bool CancelOperationButtonEnable
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public string WaitProgressText
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public double WaitProgressValue
-        {
-            get;
-            set => SetProperty(ref field, value);
-        } = 0;
-        public double AppxInstallBarValue
-        {
-            get;
-            set => SetProperty(ref field, value);
-        } = 0;
-        public bool WaitProgressIndeterminate
-        {
-            get;
-            set => SetProperty(ref field, value);
-        } = true;
-        public bool AppxInstallBarIndeterminate
-        {
-            get;
-            set => SetProperty(ref field, value);
-        } = true;
-        public string ActionButtonText
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public string SecondaryActionButtonText
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public string FileSelectButtonText
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public string DownloadButtonText
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public string DeviceSelectButtonText
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public string CancelOperationButtonText
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public bool TextOutputVisibility
-        {
-            get;
-            set => SetProperty(ref field, value);
-        } = false;
-        public bool InstallOutputVisibility
-        {
-            get;
-            set => SetProperty(ref field, value);
-        } = false;
-        public bool ActionVisibility
-        {
-            get;
-            set => SetProperty(ref field, value);
-        } = false;
-        public bool SecondaryActionVisibility
-        {
-            get;
-            set => SetProperty(ref field, value);
-        } = false;
-        public bool FileSelectVisibility
-        {
-            get;
-            set => SetProperty(ref field, value);
-        } = false;
-        public bool DownloadVisibility
-        {
-            get;
-            set => SetProperty(ref field, value);
-        } = false;
-        public bool DeviceSelectVisibility
-        {
-            get;
-            set => SetProperty(ref field, value);
-        } = false;
-        public bool CancelOperationVisibility
-        {
-            get;
-            set => SetProperty(ref field, value);
-        } = false;
-        public bool MessagesToUserVisibility
-        {
-            get;
-            set => SetProperty(ref field, value);
-        } = false;
-        public bool LaunchWhenReadyVisibility
-        {
-            get;
-            set => SetProperty(ref field, value);
-        } = false;
-        public bool AppVersionVisibility
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public bool AppPublisherVisibility
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public bool AppCapabilitiesVisibility
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public ApkInfo ApkInfo { get; set => SetProperty(ref field, value); }
+        public bool IsInstalling { get; set => SetProperty(ref field, value); }
+        public bool IsInitialized { get; set => SetProperty(ref field, value); }
+        public string AppName { get; set => SetProperty(ref field, value); }
+        public string TextOutput { get; set => SetProperty(ref field, value); }
+        public string ProgressText { get; set => SetProperty(ref field, value); }
+        public bool ActionButtonEnable { get; set => SetProperty(ref field, value); }
+        public string WaitProgressText { get; set => SetProperty(ref field, value); }
+        public double WaitProgressValue { get; set => SetProperty(ref field, value); }
+        public double AppxInstallBarValue { get; set => SetProperty(ref field, value); }
+        public bool WaitProgressIndeterminate { get; set => SetProperty(ref field, value); } = true;
+        public bool AppxInstallBarIndeterminate { get; set => SetProperty(ref field, value); } = true;
+        public string ActionButtonText { get; set => SetProperty(ref field, value); }
+        public string CancelOperationButtonText { get; set => SetProperty(ref field, value); }
+        public bool TextOutputVisibility { get; set => SetProperty(ref field, value); }
+        public bool InstallOutputVisibility { get; set => SetProperty(ref field, value); }
+        public bool ActionVisibility { get; set => SetProperty(ref field, value); }
+        public bool SecondaryActionVisibility { get; set => SetProperty(ref field, value); }
+        public bool FileSelectVisibility { get; set => SetProperty(ref field, value); }
+        public bool DownloadVisibility { get; set => SetProperty(ref field, value); }
+        public bool CancelOperationVisibility { get; set => SetProperty(ref field, value); }
+        public bool MessagesToUserVisibility { get; set => SetProperty(ref field, value); }
+        public bool LaunchWhenReadyVisibility { get; set => SetProperty(ref field, value); }
+        public bool AppInformationVisibility { get; set => SetProperty(ref field, value); }
 
-        private async void RaisePropertyChangedEvent([CallerMemberName] string name = null)
-        {
-            if (name != null)
-            {
-                await Dispatcher.ResumeForegroundAsync();
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-            }
-        }
-
-        private void SetProperty<TProperty>(ref TProperty property, TProperty value, [CallerMemberName] string name = null)
-        {
-            if (!property?.Equals(value) ?? (value != null))
-            {
-                property = value;
-                RaisePropertyChangedEvent(name);
-            }
-        }
-
-        public InstallViewModel(Uri url, InstallPage page, ProtocolForResultsOperation operation = null)
+        public InstallViewModel(Uri url, InstallPage page, ProtocolForResultsOperation operation = null) : base(page.Dispatcher)
         {
             _url = url;
             _page = page;
             _operation = operation;
         }
 
-        public InstallViewModel(StorageFile file, InstallPage page, ProtocolForResultsOperation operation = null)
+        public InstallViewModel(StorageFile file, InstallPage page, ProtocolForResultsOperation operation = null) : base(page.Dispatcher)
         {
             _file = file;
             _page = page;
@@ -327,28 +146,28 @@ namespace APKInstaller.ViewModels
             }
         }
 
-        private async ValueTask OnFirstRunAsync()
-        {
-            if (SettingsHelper.Get<bool>(SettingsHelper.IsFirstRun))
-            {
-                ResourceLoader _loader = ResourceLoader.GetForViewIndependentUse("InstallPage");
-                await Dispatcher.ResumeForegroundAsync();
-                _ = await new MarkdownDialog
-                {
-                    Title = _loader.GetString("Welcome"),
-                    DefaultButton = ContentDialogButton.Close,
-                    CloseButtonText = _loader.GetString("IKnow"),
-                    ContentTask = async () =>
-                    {
-                        string langCode = LanguageHelper.GetCurrentLanguage();
-                        Uri dataUri = new($"ms-appx:///String/{langCode}/About.md");
-                        StorageFile file = await StorageFile.GetFileFromApplicationUriAsync(dataUri);
-                        return await FileIO.ReadTextAsync(file);
-                    }
-                }.SetXAMLRoot(_page).ShowAsync();
-                SettingsHelper.Set(SettingsHelper.IsFirstRun, false);
-            }
-        }
+        //private async ValueTask OnFirstRunAsync()
+        //{
+        //    if (SettingsHelper.Get<bool>(SettingsHelper.IsFirstRun))
+        //    {
+        //        ResourceLoader _loader = ResourceLoader.GetForViewIndependentUse("InstallPage");
+        //        await Dispatcher.ResumeForegroundAsync();
+        //        _ = await new MarkdownDialog
+        //        {
+        //            Title = _loader.GetString("Welcome"),
+        //            DefaultButton = ContentDialogButton.Close,
+        //            CloseButtonText = _loader.GetString("IKnow"),
+        //            ContentTask = async () =>
+        //            {
+        //                string langCode = LanguageHelper.GetCurrentLanguage();
+        //                Uri dataUri = new($"ms-appx:///String/{langCode}/About.md");
+        //                StorageFile file = await StorageFile.GetFileFromApplicationUriAsync(dataUri);
+        //                return await FileIO.ReadTextAsync(file);
+        //            }
+        //        }.SetXAMLRoot(_page).ShowAsync();
+        //        SettingsHelper.Set(SettingsHelper.IsFirstRun, false);
+        //    }
+        //}
 
         private static async ValueTask<bool> CheckADBAsync()
         {
@@ -748,10 +567,8 @@ namespace APKInstaller.ViewModels
                         {
                             ActionButtonEnable = false;
                             ActionButtonText = _loader.GetString("Install");
-                            InfoMessage = _loader.GetString("WaitingDevice");
-                            DeviceSelectButtonText = _loader.GetString("Devices");
                             AppName = string.Format(_loader.GetString("WaitingForInstallFormat"), _appLocaleName);
-                            ActionVisibility = DeviceSelectVisibility = MessagesToUserVisibility = true;
+                            ActionVisibility = MessagesToUserVisibility = true;
                         }
                         else if (await CheckOnlinePackageAsync().ConfigureAwait(false))
                         {
@@ -778,10 +595,9 @@ namespace APKInstaller.ViewModels
                 ResetUI();
                 ApkInfo ??= new ApkInfo();
                 AppName = _loader.GetString("NoPackageWranning");
-                FileSelectButtonText = _loader.GetString("Select");
                 CancelOperationButtonText = _loader.GetString("Close");
                 FileSelectVisibility = CancelOperationVisibility = true;
-                AppVersionVisibility = AppPublisherVisibility = AppCapabilitiesVisibility = false;
+                AppInformationVisibility = false;
             }
             IsInitialized = true;
         }
@@ -933,10 +749,8 @@ namespace APKInstaller.ViewModels
                         ResetUI();
                         ActionButtonEnable = false;
                         ActionButtonText = _loader.GetString("Install");
-                        InfoMessage = _loader.GetString("WaitingDevice");
-                        DeviceSelectButtonText = _loader.GetString("Devices");
                         AppName = string.Format(_loader.GetString("WaitingForInstallFormat"), _appLocaleName);
-                        ActionVisibility = DeviceSelectVisibility = MessagesToUserVisibility = true;
+                        ActionVisibility = MessagesToUserVisibility = true;
 
                         if (ADBHelper.IsRunning)
                         {
@@ -986,7 +800,6 @@ namespace APKInstaller.ViewModels
                     else
                     {
                         ActionButtonText = _loader.GetString("Reinstall");
-                        SecondaryActionButtonText = _loader.GetString("Launch");
                         AppName = string.Format(_loader.GetString("ReinstallFormat"), _appLocaleName);
                         TextOutput = string.Format(_loader.GetString("ReinstallOutput"), _appLocaleName);
                         ActionVisibility = TextOutputVisibility = true;
@@ -1014,10 +827,8 @@ namespace APKInstaller.ViewModels
             }
             ActionButtonEnable = false;
             ActionButtonText = _loader.GetString("Install");
-            InfoMessage = _loader.GetString("WaitingDevice");
-            DeviceSelectButtonText = _loader.GetString("Devices");
             AppName = string.Format(_loader.GetString("WaitingForInstallFormat"), _appLocaleName);
-            ActionVisibility = DeviceSelectVisibility = MessagesToUserVisibility = true;
+            ActionVisibility = MessagesToUserVisibility = true;
         }
 
         private async Task<bool> CheckOnlinePackageAsync()
@@ -1040,10 +851,9 @@ namespace APKInstaller.ViewModels
                         return true;
                     case { Scheme: "http" or "https" }:
                         AppName = _loader.GetString("OnlinePackage");
-                        DownloadButtonText = _loader.GetString("Download");
                         CancelOperationButtonText = _loader.GetString("Close");
                         DownloadVisibility = CancelOperationVisibility = true;
-                        AppVersionVisibility = AppPublisherVisibility = AppCapabilitiesVisibility = false;
+                        AppInformationVisibility = false;
                         if (AutoGetNetAPK)
                         {
                             _ = LoadNetAPKAsync();
@@ -1104,10 +914,8 @@ namespace APKInstaller.ViewModels
                     ResetUI();
                     ActionButtonEnable = false;
                     ActionButtonText = _loader.GetString("Install");
-                    InfoMessage = _loader.GetString("WaitingDevice");
-                    DeviceSelectButtonText = _loader.GetString("Devices");
                     AppName = string.Format(_loader.GetString("WaitingForInstallFormat"), _appLocaleName);
-                    ActionVisibility = DeviceSelectVisibility = MessagesToUserVisibility = true;
+                    ActionVisibility = MessagesToUserVisibility = true;
                 }
             }
             IsInstalling = false;
@@ -1207,22 +1015,14 @@ namespace APKInstaller.ViewModels
             SecondaryActionVisibility =
             FileSelectVisibility =
             DownloadVisibility =
-            DeviceSelectVisibility =
             CancelOperationVisibility =
             TextOutputVisibility =
             InstallOutputVisibility =
             LaunchWhenReadyVisibility =
             MessagesToUserVisibility = false;
-            AppVersionVisibility =
-            AppPublisherVisibility =
-            AppCapabilitiesVisibility = true;
+            AppInformationVisibility =
             AppxInstallBarIndeterminate =
-            ActionButtonEnable =
-            SecondaryActionButtonEnable =
-            FileSelectButtonEnable =
-            DownloadButtonEnable =
-            DeviceSelectButtonEnable =
-            CancelOperationButtonEnable = true;
+            ActionButtonEnable = true;
         }
 
         private void PackageError(string message)
@@ -1232,7 +1032,7 @@ namespace APKInstaller.ViewModels
             ApkInfo ??= new ApkInfo();
             AppName = _loader.GetString("CannotOpenPackage");
             TextOutputVisibility = InstallOutputVisibility = true;
-            AppVersionVisibility = AppPublisherVisibility = AppCapabilitiesVisibility = false;
+            AppInformationVisibility = false;
         }
 
         public async Task RegisterDeviceMonitor()
@@ -1392,7 +1192,6 @@ namespace APKInstaller.ViewModels
                     AppxInstallBarValue = 0;
                     AppxInstallBarIndeterminate = true;
                     ActionButtonText = _loader.GetString("Reinstall");
-                    SecondaryActionButtonText = _loader.GetString("Launch");
                     ActionVisibility = true;
                     CancelOperationVisibility = LaunchWhenReadyVisibility = false;
                     SecondaryActionVisibility = !string.IsNullOrWhiteSpace(ApkInfo?.LaunchableActivity);

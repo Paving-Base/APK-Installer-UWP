@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="..\..\packages\Microsoft.Windows.CppWinRT.2.0.250303.1\build\native\Microsoft.Windows.CppWinRT.props" Condition="Exists('..\..\packages\Microsoft.Windows.CppWinRT.2.0.250303.1\build\native\Microsoft.Windows.CppWinRT.props')" />
   <PropertyGroup Label="Globals">
     <CppWinRTOptimized>true</CppWinRTOptimized>
     <CppWinRTRootNamespaceAutoMerge>true</CppWinRTRootNamespaceAutoMerge>
@@ -59,13 +58,13 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Windows.CppWinRT">
-      <Version>3.0.260818.1</Version>
+      <Version>3.1.261203.4</Version>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <Target Name="OutputWinMD" BeforeTargets="BuildCompile">
     <Copy SourceFiles="$(OutDir)\$(ProjectName).winmd" DestinationFolder="..\..\WinMD\$(PlatformTarget)\$(Configuration)\" />
-    <Message Text="Copied output metadata file to '..\WinMD\$(PlatformTarget)\$(Configuration)\'." />
+    <Message Text="Copied output metadata file to '..\..\WinMD\$(PlatformTarget)\$(Configuration)\'." />
   </Target>
 </Project>

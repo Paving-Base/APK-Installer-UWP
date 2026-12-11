@@ -51,7 +51,7 @@
                             <HyperlinkButton
                                 x:Uid="/SettingsPage/LearnMoreLink"
                                 NavigateUri="https://github.com/Paving-Base/APK-Installer/issues/79"
-                                ToolTipService.ToolTip="{Binding NavigateUri, RelativeSource={RelativeSource Mode=Self}}" />
+                                ToolTipService.ToolTip="https://github.com/Paving-Base/APK-Installer/issues/79" />
                         </muxc:InfoBar.ActionButton>
                     </muxc:InfoBar>
                 </controls:SettingsGroup>
@@ -182,7 +182,7 @@
                                                 <HyperlinkButton
                                                     Content="{x:Bind Content}"
                                                     NavigateUri="{x:Bind NavigateUri}"
-                                                    ToolTipService.ToolTip="{Binding NavigateUri, RelativeSource={RelativeSource Mode=Self}}" />
+                                                    ToolTipService.ToolTip="{x:Bind NavigateUri}" />
                                             </DataTemplate>
                                         </muxc:ItemsRepeater.ItemTemplate>
                                     </muxc:ItemsRepeater>
@@ -434,7 +434,7 @@
                                         <HyperlinkButton
                                             x:Uid="/SettingsPage/FeedbackLink"
                                             NavigateUri="https://github.com/Paving-Base/APK-Installer-UWP/issues"
-                                            ToolTipService.ToolTip="{Binding NavigateUri, RelativeSource={RelativeSource Mode=Self}}" />
+                                            ToolTipService.ToolTip="https://github.com/Paving-Base/APK-Installer-UWP/issues" />
                                         <HyperlinkButton
                                             x:Uid="/SettingsPage/LogFolderLink"
                                             Click="HyperlinkButton_Click"
@@ -442,15 +442,15 @@
                                         <HyperlinkButton
                                             x:Uid="/SettingsPage/TranslateLink"
                                             NavigateUri="https://crowdin.com/project/APKInstaller"
-                                            ToolTipService.ToolTip="{Binding NavigateUri, RelativeSource={RelativeSource Mode=Self}}" />
+                                            ToolTipService.ToolTip="https://crowdin.com/project/APKInstaller" />
                                         <HyperlinkButton
                                             x:Uid="/SettingsPage/ReleaseNotes"
                                             NavigateUri="https://github.com/Paving-Base/APK-Installer-UWP/releases/latest"
-                                            ToolTipService.ToolTip="{Binding NavigateUri, RelativeSource={RelativeSource Mode=Self}}" />
+                                            ToolTipService.ToolTip="https://github.com/Paving-Base/APK-Installer-UWP/releases/latest" />
                                         <HyperlinkButton
                                             x:Uid="/SettingsPage/EULA"
                                             NavigateUri="https://github.com/Paving-Base/APK-Installer-UWP/blob/main/Privacy.md"
-                                            ToolTipService.ToolTip="{Binding NavigateUri, RelativeSource={RelativeSource Mode=Self}}" />
+                                            ToolTipService.ToolTip="https://github.com/Paving-Base/APK-Installer-UWP/blob/main/Privacy.md" />
                                     </StackPanel>
                                 </ScrollViewer>
                             </StackPanel>
@@ -532,19 +532,19 @@
                                         <HyperlinkButton
                                             Content="Github"
                                             NavigateUri="https://github.com/wherewhere"
-                                            ToolTipService.ToolTip="{Binding NavigateUri, RelativeSource={RelativeSource Mode=Self}}" />
+                                            ToolTipService.ToolTip="https://github.com/wherewhere" />
                                         <HyperlinkButton
                                             Content="Coolapk"
                                             NavigateUri="http://www.coolapk.com/u/536381"
-                                            ToolTipService.ToolTip="{Binding NavigateUri, RelativeSource={RelativeSource Mode=Self}}" />
+                                            ToolTipService.ToolTip="http://www.coolapk.com/u/536381" />
                                         <HyperlinkButton
                                             Content="Twitter"
                                             NavigateUri="https://twitter.com/wherewhere7"
-                                            ToolTipService.ToolTip="{Binding NavigateUri, RelativeSource={RelativeSource Mode=Self}}" />
+                                            ToolTipService.ToolTip="https://twitter.com/wherewhere7" />
                                         <HyperlinkButton
                                             Content="BiliBili"
                                             NavigateUri="https://space.bilibili.com/266112738"
-                                            ToolTipService.ToolTip="{Binding NavigateUri, RelativeSource={RelativeSource Mode=Self}}" />
+                                            ToolTipService.ToolTip="https://space.bilibili.com/266112738" />
                                     </StackPanel>
                                 </ScrollViewer>
                             </StackPanel>
@@ -570,11 +570,11 @@
                                         <HyperlinkButton
                                             Content="爱发电"
                                             NavigateUri="https://ifdian.net/@wherewhere"
-                                            ToolTipService.ToolTip="{Binding NavigateUri, RelativeSource={RelativeSource Mode=Self}}" />
+                                            ToolTipService.ToolTip="https://ifdian.net/@wherewhere" />
                                         <HyperlinkButton
                                             Content="Patreon"
                                             NavigateUri="https://patreon.com/wherewhere"
-                                            ToolTipService.ToolTip="{Binding NavigateUri, RelativeSource={RelativeSource Mode=Self}}" />
+                                            ToolTipService.ToolTip="https://patreon.com/wherewhere" />
                                     </StackPanel>
                                 </ScrollViewer>
                             </StackPanel>

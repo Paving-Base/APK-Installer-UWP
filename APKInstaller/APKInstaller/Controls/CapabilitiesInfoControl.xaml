@@ -26,7 +26,7 @@
             HorizontalAlignment="Left"
             Text="{x:Bind HeadText, Mode=OneWay}"
             TextWrapping="WrapWholeWords"
-            ToolTipService.ToolTip="{Binding RelativeSource={RelativeSource Self}, Path=Text}" />
+            ToolTipService.ToolTip="{x:Bind HeaderTextBlock.Text, Mode=OneWay}" />
         <ScrollViewer
             x:Name="CapabilitiesScrollViewer"
             Grid.Row="1"

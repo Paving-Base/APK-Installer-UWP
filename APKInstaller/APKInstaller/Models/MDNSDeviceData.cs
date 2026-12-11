@@ -10,17 +10,12 @@ namespace APKInstaller.Models
 {
     public sealed partial class MDNSDeviceData(string name, string address, int port) : INotifyPropertyChanged
     {
-        public string Name { get; init; } = name;
-        public string Address { get; init; } = address;
-        public int Port { get; init; } = port;
+        public string Name => name;
+        public string Address => address;
+        public int Port => port;
 
-        public string Host => $"{Address}:{Host}";
-
-        public bool ConnectingDevice
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
+        public string Host => $"{Address}:{Port}";
+        public bool ConnectingDevice { get; set => SetProperty(ref field, value); }
 
         public event PropertyChangedEventHandler PropertyChanged;
 

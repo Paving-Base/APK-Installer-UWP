@@ -7,7 +7,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using Zeroconf.Common;
 using Zeroconf.DNS;
-using Zeroconf.Interfaces;
 using Zeroconf.Models;
 
 namespace Zeroconf

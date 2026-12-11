@@ -9,11 +9,8 @@ using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml.Controls;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using Windows.ApplicationModel;
 using Windows.ApplicationModel.Resources;
@@ -27,13 +24,9 @@ using WinRT;
 
 namespace APKInstaller.ViewModels.SettingsPages
 {
-    public sealed partial class SettingsViewModel : INotifyPropertyChanged
+    public sealed partial class SettingsViewModel(CoreDispatcher dispatcher) : CachedViewModelBase<SettingsViewModel>(dispatcher)
     {
         private static readonly ResourceLoader _loader = ResourceLoader.GetForViewIndependentUse("SettingsPage");
-
-        public static ConditionalWeakTable<CoreDispatcher, SettingsViewModel> Caches { get; } = [];
-
-        public CoreDispatcher Dispatcher { get; }
 
         public static GitInfo GitInfo { get; } = new GitInfo("Paving-Base", "APK-Installer", "screenshots", "Documents/Announcements", "Announcements.xaml");
 
@@ -214,12 +207,12 @@ namespace APKInstaller.ViewModels.SettingsPages
 
         public int SelectedTheme
         {
-            get => 2 - (int)ThemeHelper.RootTheme;
+            get => ElementTheme.Dark - ThemeHelper.RootTheme;
             set
             {
                 if (SelectedTheme != value)
                 {
-                    ThemeHelper.RootTheme = (ElementTheme)(2 - value);
+                    ThemeHelper.RootTheme = ElementTheme.Dark - value;
                     RaisePropertyChangedEvent();
                 }
             }
@@ -337,40 +330,6 @@ namespace APKInstaller.ViewModels.SettingsPages
             set => SetProperty(ref _selectedDevice, value);
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        private static void RaisePropertyChangedEvent([CallerMemberName] string name = null)
-        {
-            if (name != null)
-            {
-                foreach (KeyValuePair<CoreDispatcher, SettingsViewModel> cache in Caches)
-                {
-                    _ = cache.Key.AwaitableRunAsync(() => cache.Value.PropertyChanged?.Invoke(cache.Value, new PropertyChangedEventArgs(name)));
-                }
-            }
-        }
-
-        private static void RaisePropertyChangedEvent(params string[] names)
-        {
-            if (names?.Length > 0)
-            {
-                foreach (KeyValuePair<CoreDispatcher, SettingsViewModel> cache in Caches)
-                {
-                    _ = cache.Key.AwaitableRunAsync(() => names.ForEach(name => cache.Value.PropertyChanged?.Invoke(cache.Value, new PropertyChangedEventArgs(name))));
-                }
-            }
-        }
-
-        [SuppressMessage("Performance", "CA1822:将成员标记为 static", Justification = "<挂起>")]
-        private void SetProperty<TProperty>(ref TProperty property, TProperty value, [CallerMemberName] string name = null)
-        {
-            if (!property?.Equals(value) ?? (value != null))
-            {
-                property = value;
-                RaisePropertyChangedEvent(name);
-            }
-        }
-
         public static List<HyperlinkContent> ConnectHelpers
         {
             get
@@ -415,12 +374,6 @@ namespace APKInstaller.ViewModels.SettingsPages
                     AboutTextBlockText = markdown;
                 }
             }
-        }
-
-        public SettingsViewModel(CoreDispatcher dispatcher)
-        {
-            Dispatcher = dispatcher;
-            Caches.AddOrUpdate(dispatcher, this);
         }
 
         public async Task RegisterDeviceMonitor()

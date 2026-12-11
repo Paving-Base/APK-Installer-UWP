@@ -2,7 +2,7 @@
 
 namespace AAPTForNet.Filters
 {
-    internal abstract class BaseFilter
+    internal closed class BaseFilter
     {
         protected const char Separator = '\'';
         protected const string DefaultEmptyValue = "Unknown";

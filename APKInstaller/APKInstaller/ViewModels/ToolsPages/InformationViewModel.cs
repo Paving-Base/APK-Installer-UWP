@@ -1,12 +1,11 @@
 ﻿using AAPTForNet.Models;
 using APKInstaller.Helpers;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
 using Windows.ApplicationModel.Resources;
+using Windows.UI.Core;
 
 namespace APKInstaller.ViewModels.ToolsPages
 {
-    public sealed partial class InformationViewModel : INotifyPropertyChanged
+    public sealed partial class InformationViewModel : ViewModelBase
     {
         private readonly ResourceLoader _loader = ResourceLoader.GetForViewIndependentUse("InfosPage");
 
@@ -27,41 +26,13 @@ namespace APKInstaller.ViewModels.ToolsPages
                     RaisePropertyChangedEvent();
                 }
             }
-        } = null;
-
-        public string Features
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public string Permissions
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public string AppLocaleName
-        {
-            get;
-            set => SetProperty(ref field, value);
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public string Features { get; set => SetProperty(ref field, value); }
+        public string Permissions { get; set => SetProperty(ref field, value); }
+        public string AppLocaleName { get; set => SetProperty(ref field, value); }
 
-        private void RaisePropertyChangedEvent([CallerMemberName] string name = null)
-        {
-            if (name != null) { PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name)); }
-        }
-
-        private void SetProperty<TProperty>(ref TProperty property, TProperty value, [CallerMemberName] string name = null)
-        {
-            if (!property?.Equals(value) ?? (value != null))
-            {
-                property = value;
-                RaisePropertyChangedEvent(name);
-            }
-        }
-
-        public InformationViewModel(ApkInfo Info) => ApkInfo = Info ?? new();
+        public InformationViewModel(ApkInfo info, CoreDispatcher dispatcher) : base(dispatcher) => ApkInfo = info ?? new ApkInfo();
 
         private void UpdateInfos(ApkInfo value)
         {

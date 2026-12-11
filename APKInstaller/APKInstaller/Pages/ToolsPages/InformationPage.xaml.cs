@@ -49,7 +49,7 @@ namespace APKInstaller.Pages.ToolsPages
             base.OnNavigatedTo(e);
             if (e.Parameter is ApkInfo info)
             {
-                Provider = new InformationViewModel(info);
+                Provider = new InformationViewModel(info, Dispatcher);
             }
         }
 

@@ -8,19 +8,19 @@ using Microsoft.UI.Xaml.Controls;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.Resources;
 using Windows.UI.Core;
+using WinRT;
 using Zeroconf;
 using Zeroconf.Interfaces;
 
 namespace APKInstaller.ViewModels.SettingsPages
 {
-    public sealed partial class PairDeviceViewModel(CoreDispatcher dispatcher) : INotifyPropertyChanged, IDisposable, IAsyncDisposable
+    [GeneratedBindableCustomProperty([nameof(IPAddress)], [])]
+    public sealed partial class PairDeviceViewModel(CoreDispatcher dispatcher) : ViewModelBase(dispatcher), IDisposable, IAsyncDisposable
     {
         private string ssid;
         private string password;
@@ -28,78 +28,21 @@ namespace APKInstaller.ViewModels.SettingsPages
 
         private static string ADBPath => SettingsHelper.Get<string>(SettingsHelper.ADBPath);
 
-        public CoreDispatcher Dispatcher { get; } = dispatcher;
         public ResolverListener ConnectListener { get; private set; }
         public string DeviceListFormat => _loader.GetString("DeviceListFormat");
         public string ConnectedListFormat => _loader.GetString("ConnectedListFormat");
         public Action HideQRScanFlyout { get; set; }
 
         public ObservableCollection<MDNSDeviceData> DeviceList { get; } = [];
-        public string Code
-        {
-            get;
-            set => SetProperty(ref field, value);
-        } = string.Empty;
-        public string IPAddress
-        {
-            get;
-            set => SetProperty(ref field, value);
-        } = string.Empty;
-        public List<DeviceData> ConnectedList
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public bool ConnectInfoIsOpen
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public InfoBarSeverity ConnectInfoSeverity
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public string ConnectInfoTitle
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public bool ConnectingDevice
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public string ConnectLogText
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-        public string QRCodeText
-        {
-            get;
-            set => SetProperty(ref field, value);
-        }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        private async void RaisePropertyChangedEvent([CallerMemberName] string name = null)
-        {
-            if (name != null)
-            {
-                await Dispatcher.ResumeForegroundAsync();
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-            }
-        }
-
-        private void SetProperty<TProperty>(ref TProperty property, TProperty value, [CallerMemberName] string name = null)
-        {
-            if (!property?.Equals(value) ?? (value != null))
-            {
-                property = value;
-                RaisePropertyChangedEvent(name);
-            }
-        }
+        public string Code { get; set => SetProperty(ref field, value); } = string.Empty;
+        public string IPAddress { get; set => SetProperty(ref field, value); } = string.Empty;
+        public List<DeviceData> ConnectedList { get; set => SetProperty(ref field, value); }
+        public bool ConnectInfoIsOpen { get; set => SetProperty(ref field, value); }
+        public InfoBarSeverity ConnectInfoSeverity { get; set => SetProperty(ref field, value); }
+        public string ConnectInfoTitle { get; set => SetProperty(ref field, value); }
+        public bool ConnectingDevice { get; set => SetProperty(ref field, value); }
+        public string ConnectLogText { get; set => SetProperty(ref field, value); }
+        public string QRCodeText { get; set => SetProperty(ref field, value); }
 
         public async void InitializeConnectListener()
         {

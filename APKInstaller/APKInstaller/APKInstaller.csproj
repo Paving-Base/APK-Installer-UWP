@@ -1,44 +1,49 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ApplicationIcon>favicon.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <CsWin32RunAsBuildTask>True</CsWin32RunAsBuildTask>
+    <CsWin32RunAsBuildTask>true</CsWin32RunAsBuildTask>
     <CsWinRTIncludes>APKInstaller.Metadata</CsWinRTIncludes>
     <DefaultLanguage>en-US</DefaultLanguage>
     <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
     <Description>An Android Application Installer for Windows</Description>
-    <EnableMsixTooling>True</EnableMsixTooling>
+    <EnableMsixTooling>true</EnableMsixTooling>
     <OutputType>WinExe</OutputType>
     <Platforms>x86;x64;ARM64</Platforms>
-    <PublishAot>True</PublishAot>
+    <PublishAot>true</PublishAot>
     <PublishProfile>win-$(Platform).pubxml</PublishProfile>
     <RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
-    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetFramework>net11.0-windows10.0.26100.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
-    <UseUwp>True</UseUwp>
+    <UseUwp>true</UseUwp>
     <VersionPrefix>0.1.6</VersionPrefix>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <MicrosoftWindowsSDKBuildToolsPackageVersion>*</MicrosoftWindowsSDKBuildToolsPackageVersion>
+    <MicrosoftWindowsSDKBuildToolsMSIXPackageVersion>*</MicrosoftWindowsSDKBuildToolsMSIXPackageVersion>
+  </PropertyGroup>
+
   <ItemGroup>
-    <PackageReference Include="AdvancedSharpAdbClient" Version="3.6.16" />
-    <PackageReference Include="CommunityToolkit.Labs.Uwp.Controls.MarkdownTextBlock" Version="0.1.260915-build.2673" />
-    <PackageReference Include="CommunityToolkit.Uwp.Converters" Version="8.2.251219" />
-    <PackageReference Include="CommunityToolkit.Uwp.Extensions" Version="8.2.251219" />
-    <PackageReference Include="CommunityToolkit.Uwp.Triggers" Version="8.2.251219" />
-    <PackageReference Include="Downloader" Version="5.9.8" />
+    <PackageReference Include="AdvancedSharpAdbClient" Version="3.7.17" />
+    <PackageReference Include="CommunityToolkit.Labs.Uwp.Controls.MarkdownTextBlock" Version="0.1.261210-build.2783" />
+    <PackageReference Include="CommunityToolkit.Uwp.Converters" Version="8.3.261208" />
+    <PackageReference Include="CommunityToolkit.Uwp.Extensions" Version="8.3.261208" />
+    <PackageReference Include="CommunityToolkit.Uwp.Triggers" Version="8.3.261208" />
+    <PackageReference Include="Downloader" Version="7.1.0" />
     <PackageReference Include="Karambolo.Extensions.Logging.File" Version="4.1.1" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.12" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.1" />
     <PackageReference Include="Microsoft.UI.Xaml" Version="2.8.7" />
-    <PackageReference Include="Microsoft.Windows.CsWin32" Version="0.3.360" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Windows.CsWin32" Version="0.3.371" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.3.1" />
-    <PackageReference Include="QRCoder" Version="1.8.0" />
+    <PackageReference Include="QRCoder" Version="1.9.0" />
   </ItemGroup>
   
   <ItemGroup>
     <CsWinRTInputs Include="..\..\WinMD\$(PlatformTarget)\$(Configuration)\APKInstaller.Metadata.winmd" />
-    <Content Include="..\..\WinMD\$(PlatformTarget)\$(Configuration)\APKInstaller.Metadata.winmd" Visible="False">
+    <Content Include="..\..\WinMD\$(PlatformTarget)\$(Configuration)\APKInstaller.Metadata.winmd" Visible="false">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
